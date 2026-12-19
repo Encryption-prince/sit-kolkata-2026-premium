@@ -486,7 +486,7 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
             alt="SIT Kolkata 2026 Logo - SAP Inside Track Kolkata"
             className="w-10 h-10 rounded-xl object-cover shadow-sm transition-transform duration-300 group-hover:scale-105 border border-slate-200/80 shrink-0"
           />
-          <div className="leading-tight">
+          <div className="leading-tight max-[420px]:hidden">
             <div className="text-[16px] sm:text-[17px] font-black tracking-tight text-slate-950 flex items-center gap-1.5">
               <span className="text-[#0070F2]">SIT</span>
               <span>Kolkata 2026</span>
@@ -498,7 +498,7 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
         </a>
 
         {/* Desktop Nav Links */}
-        <div className="hidden lg:flex items-center justify-center flex-1 mx-2 lg:mx-3 xl:mx-6 gap-2.5 lg:gap-3 xl:gap-3.5 2xl:gap-5 text-[12px] xl:text-[13px] font-semibold text-slate-700">
+        <div className="hidden xl:flex items-center justify-center flex-1 mx-2 lg:mx-3 xl:mx-6 gap-2.5 lg:gap-3 xl:gap-3.5 2xl:gap-5 text-[12px] xl:text-[13px] font-semibold text-slate-700">
           {navItems.map((item) => {
             if (item.isFlexPass) {
               return (
@@ -561,21 +561,16 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
 
         {/* Right CTA + Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <a
-            href="https://konfhub.com/sap-inside-track-kolkata-2026"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-slate-950 hover:bg-[#0070F2] text-white px-4 py-2 xl:px-5 xl:py-2.5 rounded-full font-bold text-[12px] xl:text-[13px] transition-all shadow-sm flex items-center gap-1.5 hover:scale-105 active:scale-95 shrink-0 whitespace-nowrap"
-          >
-            <span>Get Tickets</span>
-            <ArrowUpRight className="w-3.5 h-3.5 xl:w-4 xl:h-4 stroke-[2.5]" />
+          <a href="/certificates" className="flex items-center gap-1.5 bg-slate-950 hover:bg-[#0070F2] text-white px-3 py-2 rounded-full text-[12px] font-bold text-center">
+            <Download className="hidden sm:block w-4 h-4" />
+            <span>Download Certificate</span>
           </a>
 
           {/* Mobile Menu Hamburger */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden p-2 text-slate-700 hover:text-slate-950 hover:bg-stone-200/50 rounded-lg transition-colors focus:outline-none"
+            className="xl:hidden p-2 text-slate-700 hover:text-slate-950 hover:bg-stone-200/50 rounded-lg transition-colors focus:outline-none"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -591,7 +586,7 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="lg:hidden overflow-hidden bg-[#FAF8F5]/98 backdrop-blur-xl border-b border-stone-200/90 shadow-lg"
+            className="xl:hidden overflow-hidden bg-[#FAF8F5]/98 backdrop-blur-xl border-b border-stone-200/90 shadow-lg"
           >
             <div className="px-5 py-3 flex flex-col gap-1">
               {navItems.map((item) => {
