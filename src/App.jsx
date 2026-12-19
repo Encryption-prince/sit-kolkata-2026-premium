@@ -1,14 +1,12 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Calendar, MapPin, ArrowRight, Ticket, Users, Mic, Zap, Star, Play, Pause, ChevronRight, ChevronLeft, Landmark, Train, Map, CheckCircle, Clock3, Sparkles, Coffee, BrainCircuit, Network, ArrowUpRight, BadgeCheck, CircleDot, Gift, RotateCcw, Pencil, HelpCircle, Eraser, Bookmark, ExternalLink, X, Menu, Image as ImageIcon, Camera, Mail, Copy, Check, Search, Download, Layers } from 'lucide-react';
+import { Calendar, MapPin, ArrowRight, Users, Mic, Zap, Star, Play, Pause, ChevronRight, ChevronLeft, Landmark, Train, Map, CheckCircle, Clock3, Sparkles, Coffee, BrainCircuit, Network, ArrowUpRight, BadgeCheck, CircleDot, Gift, RotateCcw, Pencil, HelpCircle, Eraser, Bookmark, ExternalLink, X, Menu, Image as ImageIcon, Camera, Mail, Copy, Check, Search, Download, Layers } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { LampContainer } from './ui/lamp';
-import PixelSwap from './PixelSwap';
 import KolkataPreloader from './components/KolkataPreloader';
-import FlexPassPage from './components/FlexPassPage';
 import TeamPage from './components/TeamPage';
 
 if (typeof window !== 'undefined') {
@@ -138,7 +136,7 @@ const CustomCursor = () => {
         if (curr.tagName === 'FOOTER') {
           return true;
         }
-        if (id === 'hero' || id === 'about' || id === 'tickets' || id === 'faq') {
+        if (id === 'hero' || id === 'about' || id === 'faq') {
           return false;
         }
 
@@ -403,7 +401,7 @@ const HowrahBridgeLogo = ({ className = "w-11 h-7 text-[#0070F2]" }) => (
   </svg>
 );
 
-const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
+const Navbar = ({ onNavigateToTeam }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -416,8 +414,6 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
     { label: 'Memory Wall', href: '#memory-wall' },
     { label: 'Speakers', href: '#speakers' },
     { label: 'Team', href: '/team', isTeam: true },
-    { label: 'Tickets', href: '#tickets' },
-    { label: 'Flex Pass', href: '/flex-pass', isFlexPass: true },
     { label: 'Sponsors', href: '#sponsors' },
     { label: 'FAQ', href: '#faq' },
   ];
@@ -433,7 +429,6 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
         'agenda',
         'memory-wall',
         'speakers',
-        'tickets',
         'sponsors',
         'faq',
       ];
@@ -500,26 +495,6 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
         {/* Desktop Nav Links */}
         <div className="hidden xl:flex items-center justify-center flex-1 mx-2 lg:mx-3 xl:mx-6 gap-2.5 lg:gap-3 xl:gap-3.5 2xl:gap-5 text-[12px] xl:text-[13px] font-semibold text-slate-700">
           {navItems.map((item) => {
-            if (item.isFlexPass) {
-              return (
-                <div key={item.label} className="relative py-1 shrink-0">
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigateToFlexPass?.();
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-yellow-500/15 hover:from-amber-500/25 hover:to-yellow-500/25 text-amber-950 border border-amber-400/60 text-[12px] xl:text-[12.5px] font-black transition-all hover:scale-105 active:scale-95 shadow-xs whitespace-nowrap"
-                    title="Claim and Download Your SIT Kolkata Social Flex Ticket"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
-                    <span>Flex Pass</span>
-                    <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-amber-500 text-white leading-none">
-                      HOT
-                    </span>
-                  </button>
-                </div>
-              );
-            }
             if (item.isTeam) {
               return (
                 <div key={item.label} className="relative py-1 shrink-0">
@@ -590,26 +565,6 @@ const Navbar = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
           >
             <div className="px-5 py-3 flex flex-col gap-1">
               {navItems.map((item) => {
-                if (item.isFlexPass) {
-                  return (
-                    <button
-                      key={item.label}
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        onNavigateToFlexPass?.();
-                      }}
-                      className="flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-bold bg-amber-50 text-amber-950 border border-amber-300/80 shadow-xs text-left"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-600" />
-                        <span>Claim &amp; Flex Pass</span>
-                      </span>
-                      <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-500 text-white">
-                        NEW
-                      </span>
-                    </button>
-                  );
-                }
                 if (item.isTeam) {
                   return (
                     <button
@@ -741,7 +696,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xl mx-auto mt-4 sm:mt-5 px-4"
+          className="max-w-3xl mx-auto mt-5 sm:mt-6 px-3"
         >
           <div className="flex items-center justify-center gap-3 mb-1">
             <span className="h-px w-7 bg-slate-300/80" />
@@ -753,12 +708,12 @@ const HeroSection = () => {
 
           <p
             style={{ fontFamily: "'Caveat', cursive" }}
-            className="text-[36px] sm:text-[42px] md:text-[46px] font-bold text-[#0070F2] leading-[0.95] -rotate-1 inline-block"
+            className="text-[56px] sm:text-[72px] md:text-[84px] font-bold text-[#0070F2] leading-[0.95] -rotate-1 inline-block"
           >
             Thank you
           </p>
 
-          <p className="text-sm sm:text-base md:text-[18px] font-semibold text-slate-600 leading-snug mt-0.5">
+          <p className="text-xl sm:text-2xl md:text-[28px] font-semibold text-slate-600 leading-snug mt-2 text-balance">
             for making the event a{' '}
             <span className="relative inline-block font-extrabold text-slate-950 whitespace-nowrap">
               <span className="relative z-10">huge success</span>
@@ -783,36 +738,6 @@ const HeroSection = () => {
             .
           </p>
         </motion.div>
-
-        {/* Event Details Row */}
-        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 md:gap-9 mt-4 sm:mt-5">
-          {/* Date */}
-          <div className="flex items-center gap-2.5 text-left">
-            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0 stroke-[2.2]" />
-            <div>
-              <div className="font-extrabold text-slate-950 text-xs sm:text-sm leading-tight">14 November 2026</div>
-              <div className="text-slate-500 text-[11px] sm:text-xs font-medium mt-0.5">8:00 AM – 5:00 PM IST</div>
-            </div>
-          </div>
-
-          {/* Location */}
-          <div className="flex items-center gap-2.5 text-left">
-            <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0 stroke-[2.2]" />
-            <div>
-              <div className="font-extrabold text-slate-950 text-xs sm:text-sm leading-tight">Sister Nivedita University</div>
-              <div className="text-slate-500 text-[11px] sm:text-xs font-medium mt-0.5">Kolkata, India</div>
-            </div>
-          </div>
-
-          {/* Attendees */}
-          <div className="flex items-center gap-2.5 text-left">
-            <Users className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0 stroke-[2.2]" />
-            <div>
-              <div className="font-extrabold text-slate-950 text-xs sm:text-sm leading-tight">400+</div>
-              <div className="text-slate-500 text-[11px] sm:text-xs font-medium mt-0.5">Attendees</div>
-            </div>
-          </div>
-        </div>
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-3.5 mt-5 sm:mt-6">
@@ -1671,7 +1596,6 @@ const PastEventsSection = () => {
       story: {
         title: "Where Passion Meets Community",
         desc: "Relive the electrifying energy of 400+ SAP practitioners, clean-core pioneers, and enterprise architects converging in Kolkata.",
-        cta: "EXPLORE HIGHLIGHTS",
       },
       portraitPhoto: {
         img: "/gallery/sit_kol_2025_04.jpg",
@@ -1733,7 +1657,6 @@ const PastEventsSection = () => {
       story: {
         title: "The Energy Continues",
         desc: "More captivating moments from our 2025 edition — deep hallway dialogues, stage demonstrations, and vibrant fellowship across Kolkata.",
-        cta: "EXPLORE PART II",
       },
       portraitPhoto: {
         img: "/gallery/sit_kol_2025_08.jpeg",
@@ -1795,7 +1718,6 @@ const PastEventsSection = () => {
       story: {
         title: "The Historic Inception",
         desc: "Where the journey began — uniting Eastern India's enterprise ecosystem with visionary keynotes and executive leadership.",
-        cta: "EXPLORE 2024",
       },
       portraitPhoto: {
         img: "/gallery/sit_kol_2024_02.png",
@@ -1856,7 +1778,6 @@ const PastEventsSection = () => {
       story: {
         title: "Auditorium Tech Sprints",
         desc: "Interactive developer workspaces, clean-core implementations, and real-time mentor feedback in a packed hall.",
-        cta: "VIEW SESSION LABS",
       },
       portraitPhoto: {
         img: "/gallery/sit_kol_mini_01_02.jpg",
@@ -1918,7 +1839,6 @@ const PastEventsSection = () => {
       story: {
         title: "Enterprise Learning & Sprints",
         desc: "Masterclasses bridging academics and enterprise IT with live demonstrations and real-world architecture.",
-        cta: "EXPLORE SESSIONS",
       },
       portraitPhoto: {
         img: "/gallery/sit_kol_mini_02_01.jpg",
@@ -2114,17 +2034,6 @@ const PastEventsSection = () => {
                       {current.story.desc || "East India's premier SAP community gathering uniting enterprise innovators, developers, and architects."}
                     </p>
                   </div>
-
-                  <button
-                    onClick={() => {
-                      const el = document.getElementById('tickets');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    style={{ backgroundColor: current.theme.accent }}
-                    className="h-[44px] w-full text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center cursor-pointer hover:brightness-110 active:scale-98 shrink-0"
-                  >
-                    {current.story.cta || "EXPLORE HIGHLIGHTS"}
-                  </button>
                 </div>
 
                 {/* Sub-column 2: Portrait Photo Card + Prev/Next Buttons */}
@@ -4379,14 +4288,6 @@ const SpeakersSection = () => {
                       <span className="hidden sm:inline">Speaker Profile</span>
                     </a>
                   </div>
-
-                  <a
-                    href="#tickets"
-                    className="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black px-6 py-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-yellow-500/20 inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>Reserve Seat</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
                 </div>
               </div>
             </div>
@@ -4557,14 +4458,6 @@ const SpeakersSection = () => {
                     <span>Profile</span>
                   </a>
                 </div>
-
-                <a
-                  href="#tickets"
-                  className="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black px-4 py-2 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-1.5"
-                >
-                  <span>Reserve</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
               </div>
 
               {/* Swipe guidance & quick dots */}
@@ -4945,388 +4838,6 @@ const VenueSection = () => {
               </div>
             </div>
           </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Barcode = ({ className = "h-8 w-full text-slate-800" }) => (
-  <svg viewBox="0 0 200 38" className={className} fill="currentColor">
-    <rect x="0" y="0" width="3" height="38" />
-    <rect x="5" y="0" width="1.5" height="38" />
-    <rect x="8" y="0" width="4" height="38" />
-    <rect x="14" y="0" width="2" height="38" />
-    <rect x="18" y="0" width="5" height="38" />
-    <rect x="25" y="0" width="2" height="38" />
-    <rect x="29" y="0" width="1.5" height="38" />
-    <rect x="33" y="0" width="3" height="38" />
-    <rect x="38" y="0" width="5" height="38" />
-    <rect x="45" y="0" width="2" height="38" />
-    <rect x="49" y="0" width="4" height="38" />
-    <rect x="55" y="0" width="1.5" height="38" />
-    <rect x="58" y="0" width="3" height="38" />
-    <rect x="63" y="0" width="5" height="38" />
-    <rect x="70" y="0" width="2" height="38" />
-    <rect x="74" y="0" width="4" height="38" />
-    <rect x="80" y="0" width="1.5" height="38" />
-    <rect x="83" y="0" width="5" height="38" />
-    <rect x="90" y="0" width="2" height="38" />
-    <rect x="94" y="0" width="3" height="38" />
-    <rect x="99" y="0" width="5" height="38" />
-    <rect x="106" y="0" width="1.5" height="38" />
-    <rect x="109" y="0" width="4" height="38" />
-    <rect x="115" y="0" width="2" height="38" />
-    <rect x="119" y="0" width="5" height="38" />
-    <rect x="126" y="0" width="3" height="38" />
-    <rect x="131" y="0" width="1.5" height="38" />
-    <rect x="134" y="0" width="5" height="38" />
-    <rect x="141" y="0" width="2" height="38" />
-    <rect x="145" y="0" width="4" height="38" />
-    <rect x="151" y="0" width="1.5" height="38" />
-    <rect x="154" y="0" width="3" height="38" />
-    <rect x="159" y="0" width="5" height="38" />
-    <rect x="166" y="0" width="2" height="38" />
-    <rect x="170" y="0" width="4" height="38" />
-    <rect x="176" y="0" width="1.5" height="38" />
-    <rect x="179" y="0" width="3" height="38" />
-    <rect x="184" y="0" width="5" height="38" />
-    <rect x="191" y="0" width="2" height="38" />
-    <rect x="195" y="0" width="3" height="38" />
-  </svg>
-);
-
-const TicketsSection = ({ onNavigateToFlexPass }) => {
-  return (
-    <section id="tickets" className="relative py-12 md:py-16 bg-[#FAF8F5] border-t border-stone-200/80 overflow-hidden scroll-mt-16">
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-1/2 -left-40 w-80 h-80 bg-blue-100/40 rounded-full blur-[90px] pointer-events-none" />
-      <div className="absolute top-1/2 -right-40 w-80 h-80 bg-yellow-100/40 rounded-full blur-[90px] pointer-events-none" />
-
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 relative z-10">
-        {/* Compact Static Section Header */}
-        <div className="text-center mb-6 md:mb-8">
-          <div className="inline-flex items-center gap-2 mb-2 bg-blue-100/90 border border-blue-300 text-blue-900 px-3.5 py-1 rounded-full text-[11px] font-black uppercase tracking-widest shadow-xs">
-            <Sparkles className="w-3 h-3 text-[#0070F2]" />
-            Official Registration Live on KonfHub
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
-            Secure Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Ticket</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto font-medium mt-1">
-            Join 500+ enterprise leaders and developers. All-inclusive pass for keynotes, workshops, networking lunch &amp; official community swag.
-          </p>
-        </div>
-
-        {/* PixelSwap Ticket Card */}
-        <div className="max-w-4xl mx-auto">
-          <PixelSwap
-            trigger="hover"
-            aspectRatio="auto"
-            pixelSize={50}
-            maxPixels={36}
-            gap={1}
-            pixelRadius={6}
-            pixelSpin={8}
-            pixelScale={0.35}
-            duration={650}
-            pixelDuration={240}
-            pattern="spiral"
-            fade={true}
-            className="w-full cursor-pointer rounded-[2rem]"
-            firstContent={
-              /* ── REGULAR ADMISSION TICKET (FRONT) ── */
-              <div className="w-full bg-white rounded-[2rem] border-2 border-stone-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12)] overflow-hidden flex flex-col md:flex-row relative select-none">
-                {/* Main Ticket Body */}
-                <div className="flex-1 p-6 sm:p-7 md:p-8 flex flex-col justify-between">
-                  {/* Top Ticket Header */}
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="bg-yellow-400 text-slate-950 font-black px-3 py-1 rounded-full text-[10px] uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
-                          <Ticket className="w-3 h-3" /> ADMIT ONE
-                        </span>
-                        <span className="text-xs font-black tracking-widest text-slate-400 uppercase hidden sm:inline">
-                          SIT KOLKATA 2026
-                        </span>
-                      </div>
-                      <span className="font-mono text-[11px] font-bold text-slate-400">
-                        #SITKOL-1114
-                      </span>
-                    </div>
-
-                    <div className="mt-3">
-                      <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-[11px] font-extrabold uppercase tracking-wider">
-                          Regular Ticket (Live)
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-stone-400 text-[11px] font-medium line-through">
-                          Early Bird (Sold Out)
-                        </span>
-                      </div>
-                      <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                        Regular Admission Pass
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-                        Official all-access pass — includes High Tea, Lunch &amp; Exciting Swags / Goodies.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Metadata Specs Strip */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 py-3 border-y border-stone-100">
-                    <div>
-                      <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">DATE</div>
-                      <div className="text-xs sm:text-sm font-black text-slate-900 mt-0.5">14 NOV 2026</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">TIME</div>
-                      <div className="text-xs sm:text-sm font-black text-slate-900 mt-0.5">08:00 AM IST</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">VENUE</div>
-                      <div className="text-xs sm:text-sm font-black text-slate-900 mt-0.5 truncate">SNU Campus, Kol</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">FEE</div>
-                      <div className="text-xs sm:text-sm font-black text-[#0070F2] mt-0.5">See KonfHub</div>
-                    </div>
-                  </div>
-
-                  {/* Bottom Perks & CTA */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
-                      <span className="inline-flex items-center gap-1 bg-stone-100 px-2.5 py-1 rounded-lg">
-                        <CheckCircle className="w-3.5 h-3.5 text-blue-600 shrink-0" /> High Tea
-                      </span>
-                      <span className="inline-flex items-center gap-1 bg-stone-100 px-2.5 py-1 rounded-lg">
-                        <CheckCircle className="w-3.5 h-3.5 text-blue-600 shrink-0" /> Lunch
-                      </span>
-                      <span className="inline-flex items-center gap-1 bg-stone-100 px-2.5 py-1 rounded-lg">
-                        <CheckCircle className="w-3.5 h-3.5 text-blue-600 shrink-0" /> Exciting Swags / Goodies
-                      </span>
-                    </div>
-                    <a
-                      href="https://konfhub.com/sap-inside-track-kolkata-2026"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 bg-[#0070F2] hover:bg-blue-600 text-white px-6 py-2.5 rounded-xl font-black text-sm transition-all shadow-md hover:scale-105 shrink-0"
-                    >
-                      <span>Book on KonfHub</span>
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Perforated Divider with Circular Ticket Cutouts */}
-                <div className="relative flex md:flex-col items-center justify-center">
-                  <div className="w-full md:w-0 md:h-full border-t-2 md:border-t-0 md:border-r-2 border-dashed border-stone-300" />
-
-                  {/* Desktop notches (top & bottom) */}
-                  <div className="hidden md:block absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-b-2 border-stone-300 z-10" />
-                  <div className="hidden md:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-t-2 border-stone-300 z-10" />
-
-                  {/* Mobile notches (left & right) */}
-                  <div className="block md:hidden absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-r-2 border-stone-300 z-10" />
-                  <div className="block md:hidden absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-l-2 border-stone-300 z-10" />
-                </div>
-
-                {/* Tear-Off Ticket Stub */}
-                <div className="md:w-64 sm:md:w-72 shrink-0 p-6 flex flex-col justify-between bg-stone-50/80 rounded-b-[2rem] md:rounded-b-none md:rounded-r-[2rem]">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">BOARDING STUB</span>
-                      <span className="px-2 py-0.5 rounded bg-yellow-400/90 text-slate-950 font-black text-[9px] uppercase tracking-wider">ADMIT 1</span>
-                    </div>
-
-                    <div className="flex items-center justify-around bg-white p-2.5 rounded-xl border border-stone-200/90 shadow-sm text-center">
-                      <div>
-                        <div className="text-[9px] font-bold text-slate-400">GATE</div>
-                        <div className="text-xs font-black text-slate-900">01</div>
-                      </div>
-                      <div className="h-6 w-px bg-stone-200" />
-                      <div>
-                        <div className="text-[9px] font-bold text-slate-400">ZONE</div>
-                        <div className="text-xs font-black text-slate-900">TECH</div>
-                      </div>
-                      <div className="h-6 w-px bg-stone-200" />
-                      <div>
-                        <div className="text-[9px] font-bold text-slate-400">SEAT</div>
-                        <div className="text-xs font-black text-slate-900">OPEN</div>
-                      </div>
-                    </div>
-
-                    <div className="mt-4">
-                      <Barcode className="h-9 w-full text-slate-900" />
-                      <p className="text-[9px] font-mono font-bold text-center tracking-[0.25em] text-slate-400 mt-1">
-                        *SIT-KOL-2026-1114*
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 text-center">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-slate-500 bg-white px-2.5 py-1.5 rounded-lg border border-stone-200/80 shadow-xs">
-                      <Sparkles className="w-3 h-3 text-yellow-500" /> Hover to preview Exciting Swags / Goodies
-                    </span>
-                  </div>
-                </div>
-              </div>
-            }
-            secondContent={
-              /* ── SWAG KIT & PERKS PASS (BACK / HOVER) ── */
-              <div className="w-full bg-slate-950 text-white rounded-[2rem] border-2 border-slate-800 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.25)] overflow-hidden flex flex-col md:flex-row relative select-none">
-                {/* Main Ticket Body */}
-                <div className="flex-1 p-6 sm:p-7 md:p-8 flex flex-col justify-between">
-                  {/* Top Ticket Header */}
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="bg-emerald-400 text-slate-950 font-black px-3 py-1 rounded-full text-[10px] uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
-                          <Sparkles className="w-3 h-3 text-slate-950" /> PERKS UNLOCKED
-                        </span>
-                        <span className="text-xs font-black tracking-widest text-slate-400 uppercase hidden sm:inline">
-                          OFFICIAL ATTENDEE PASS
-                        </span>
-                      </div>
-                      <span className="font-mono text-[11px] font-bold text-emerald-400">
-                        INCLUDED WITH TICKET
-                      </span>
-                    </div>
-
-                    <div className="mt-3">
-                      <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                        Exciting Swags / Goodies &amp; Inclusions
-                      </h3>
-                      <p className="text-xs sm:text-sm text-yellow-300 font-bold uppercase tracking-wider mt-0.5">
-                        Collect at Event Registration Desk · SNU Campus
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Swag Perks Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 py-3 border-y border-slate-800">
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-3">
-                      <span className="text-2xl">☕</span>
-                      <div>
-                        <div className="text-sm font-black text-white leading-tight">High Tea</div>
-                        <div className="text-[10px] text-slate-400">Included with Ticket</div>
-                      </div>
-                    </div>
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-3">
-                      <span className="text-2xl">🍱</span>
-                      <div>
-                        <div className="text-sm font-black text-white leading-tight">Lunch</div>
-                        <div className="text-[10px] text-slate-400">Included with Ticket</div>
-                      </div>
-                    </div>
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-3">
-                      <span className="text-2xl">🎁</span>
-                      <div>
-                        <div className="text-sm font-black text-white leading-tight">Exciting Swags / Goodies</div>
-                        <div className="text-[10px] text-slate-400">Included with Ticket</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom Info & CTA */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="text-xs font-semibold text-slate-300 flex items-center gap-2">
-                      <BadgeCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>Complimentary for every registered attendee</span>
-                    </div>
-                    <a
-                      href="https://konfhub.com/sap-inside-track-kolkata-2026"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 px-6 py-2.5 rounded-xl font-black text-sm transition-all shadow-md hover:scale-105 shrink-0"
-                    >
-                      <span>Claim Spot &amp; Kit</span>
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Perforated Divider with Circular Ticket Cutouts */}
-                <div className="relative flex md:flex-col items-center justify-center">
-                  <div className="w-full md:w-0 md:h-full border-t-2 md:border-t-0 md:border-r-2 border-dashed border-slate-800" />
-
-                  {/* Desktop notches (top & bottom) */}
-                  <div className="hidden md:block absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-b-2 border-stone-300 z-10" />
-                  <div className="hidden md:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-t-2 border-stone-300 z-10" />
-
-                  {/* Mobile notches (left & right) */}
-                  <div className="block md:hidden absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-r-2 border-stone-300 z-10" />
-                  <div className="block md:hidden absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#FAF8F5] border-l-2 border-stone-300 z-10" />
-                </div>
-
-                {/* Tear-Off Ticket Stub */}
-                <div className="md:w-64 sm:md:w-72 shrink-0 p-6 flex flex-col justify-between bg-slate-900/90 rounded-b-[2rem] md:rounded-b-none md:rounded-r-[2rem]">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">MERCH VOUCHER</span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-400/90 text-slate-950 font-black text-[9px] uppercase tracking-wider">FULL KIT</span>
-                    </div>
-
-                    <div className="flex items-center justify-around bg-slate-800/80 p-2.5 rounded-xl border border-slate-700 shadow-sm text-center">
-                      <div>
-                        <div className="text-[9px] font-bold text-slate-400">DESK</div>
-                        <div className="text-xs font-black text-white">REG-01</div>
-                      </div>
-                      <div className="h-6 w-px bg-slate-700" />
-                      <div>
-                        <div className="text-[9px] font-bold text-slate-400">T-SHIRT</div>
-                        <div className="text-xs font-black text-emerald-400">INCL</div>
-                      </div>
-                      <div className="h-6 w-px bg-slate-700" />
-                      <div>
-                        <div className="text-[9px] font-bold text-slate-400">TEA</div>
-                        <div className="text-xs font-black text-yellow-400">INCL</div>
-                      </div>
-                    </div>
-
-                    <div className="mt-4">
-                      <Barcode className="h-9 w-full text-slate-300" />
-                      <p className="text-[9px] font-mono font-bold text-center tracking-[0.25em] text-emerald-400 mt-1">
-                        *SWAG-KOL-2026-CLAIM*
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 text-center">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-slate-400 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/10">
-                      Move cursor away to view pass
-                    </span>
-                  </div>
-                </div>
-              </div>
-            }
-          />
-        </div>
-
-        {/* Bottom Helper Note */}
-        <div className="mt-4 text-center text-xs font-semibold text-slate-500 flex items-center justify-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-yellow-500" />
-          <span>Hover over the ticket to flip between Admission Pass and Swag Kit</span>
-        </div>
-
-        {/* Already Registered Flex Pass Callout */}
-        <div className="mt-8 max-w-4xl mx-auto p-5 rounded-3xl bg-gradient-to-r from-amber-500/10 via-yellow-500/10 to-orange-500/10 border-2 border-amber-300/80 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 text-center sm:text-left">
-            <div className="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="text-sm sm:text-base font-black text-slate-950">Already Registered for SIT Kolkata 2026?</div>
-              <div className="text-xs text-slate-600 mt-0.5">Search your name on our live registration Google Sheet and download your official customized Flex Ticket to flex on LinkedIn &amp; X!</div>
-            </div>
-          </div>
-          <button
-            onClick={() => onNavigateToFlexPass?.()}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-slate-950 hover:bg-[#0070F2] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all hover:scale-105 active:scale-95 shrink-0"
-          >
-            <span>Claim Your Flex Pass</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </section>
@@ -6026,18 +5537,18 @@ const faqData = [
   {
     id: 3,
     number: "03",
-    question: "How can I register for the event?",
-    answer: "You can register through the official event website using the registration link provided on the homepage. Follow our social media channels to stay updated on upcoming events and announcements.",
-    tag: "Registration",
-    perk: "Online Pass · Instant Confirmation · Event Updates"
+    question: "How do I download my certificate?",
+    answer: "Choose Download Certificate in the navigation bar, search for your registered name and select your name and organization to download the PDF.",
+    tag: "Certificates",
+    perk: "Personalized PDF"
   },
   {
     id: 4,
     number: "04",
-    question: "Is the event free or paid?",
-    answer: "SAP Inside Track events usually have a minimal registration fee. Please check the registration page for exact details.",
-    tag: "Ticket Details",
-    perk: "Minimal Registration Fee · Complete Access"
+    question: "Who can download a certificate?",
+    answer: "Certificates are available to attendees who checked in at the event. If your name is missing, try the spelling you used at registration.",
+    tag: "Attendance",
+    perk: "Checked-in attendees"
   },
   {
     id: 5,
@@ -6083,7 +5594,7 @@ const faqData = [
     id: 10,
     number: "10",
     question: "What is the official website for SIT Kolkata 2026?",
-    answer: "The official website for SIT Kolkata 2026 is https://www.sitkolkata.in/ (sitkolkata.in). All announcements, registration tickets, speaker updates, and agenda schedules are published directly here.",
+    answer: "The official website for SIT Kolkata 2026 is https://www.sitkolkata.in/ (sitkolkata.in). All announcements, speaker updates, and agenda schedules are published directly here.",
     tag: "Official Portal",
     perk: "sitkolkata.in · Official Site · Direct Updates"
   }
@@ -6498,7 +6009,7 @@ const FAQSection = () => {
             </h2>
 
             <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed mb-8">
-              Everything you need to know about tickets, venue directions, speaking, food, and attending SIT Kolkata 2026.
+              Everything you need to know about certificates, venue directions, speaking, food, and attending SIT Kolkata 2026.
             </p>
 
             {/* Interactive Scratch Card Guide Box */}
@@ -6558,7 +6069,7 @@ const FAQSection = () => {
   );
 };
 
-const Footer = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
+const Footer = ({ onNavigateToTeam }) => {
   const footerRef = useRef(null);
   const footerContentRef = useRef(null);
   const footerWatermarkRef = useRef(null);
@@ -6660,11 +6171,6 @@ const Footer = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
             <ul className="flex flex-col gap-2 md:gap-3">
               {[
                 {
-                  label: 'Claim Flex Pass',
-                  isFlexPass: true,
-                  icon: 'M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z',
-                },
-                {
                   label: 'info@sitkolkata.org',
                   href: 'mailto:info@sitkolkata.org',
                   icon: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z M22 6l-10 7L2 6',
@@ -6684,16 +6190,11 @@ const Footer = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
                   href: 'https://forms.gle/NramHWLEo98EeV4H7',
                   icon: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75 M9 7a4 4 0 100 8 4 4 0 000-8z',
                 },
-              ].map(({ label, href, icon, isFlexPass, isTeam }) => (
+              ].map(({ label, href, icon, isTeam }) => (
                 <li key={label} className="list-none">
                   <a
                     href={href || '#'}
                     onClick={(e) => {
-                      if (isFlexPass) {
-                        e.preventDefault();
-                        onNavigateToFlexPass?.();
-                        return;
-                      }
                       if (isTeam) {
                         e.preventDefault();
                         onNavigateToTeam?.();
@@ -6704,7 +6205,7 @@ const Footer = ({ onNavigateToFlexPass, onNavigateToTeam }) => {
                         window.dispatchEvent(new CustomEvent('open-sponsor-modal'));
                       }
                     }}
-                    target={href?.startsWith('mailto') ? '_self' : (isTeam || isFlexPass ? '_self' : '_blank')}
+                    target={href?.startsWith('mailto') ? '_self' : (isTeam ? '_self' : '_blank')}
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-xs md:text-sm text-white/50 hover:text-[#FFD200] transition-colors duration-300 cursor-pointer"
                   >
@@ -6979,9 +6480,6 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const p = window.location.pathname.toLowerCase();
       const h = window.location.hash.toLowerCase();
-      if (p === '/flex-pass' || p === '/flex-ticket' || h === '#flex-pass' || h === '#flex-ticket') {
-        return 'flex-pass';
-      }
       if (p === '/team' || p === '/organizers' || h === '#team' || h === '#organizers') {
         return 'team';
       }
@@ -6992,15 +6490,6 @@ export default function App() {
   const handlePreloaderComplete = useCallback(() => {
     setIsPreloaderActive(false);
   }, []);
-
-  const navigateToFlexPass = () => {
-    window.history.pushState(null, '', '/flex-pass');
-    setCurrentPage('flex-pass');
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    if (window.lenis) {
-      window.lenis.scrollTo(0, { immediate: true });
-    }
-  };
 
   const navigateToTeam = () => {
     window.history.pushState(null, '', '/team');
@@ -7033,9 +6522,7 @@ export default function App() {
     const handlePopState = () => {
       const p = window.location.pathname.toLowerCase();
       const h = window.location.hash.toLowerCase();
-      if (p === '/flex-pass' || p === '/flex-ticket' || h === '#flex-pass' || h === '#flex-ticket') {
-        setCurrentPage('flex-pass');
-      } else if (p === '/team' || p === '/organizers' || h === '#team' || h === '#organizers') {
+      if (p === '/team' || p === '/organizers' || h === '#team' || h === '#organizers') {
         setCurrentPage('team');
       } else {
         setCurrentPage('home');
@@ -7054,7 +6541,6 @@ export default function App() {
     const p = window.location.pathname.toLowerCase();
     const h = window.location.hash.toLowerCase();
     if (
-      p !== '/flex-pass' && p !== '/flex-ticket' && h !== '#flex-pass' && h !== '#flex-ticket' &&
       p !== '/team' && p !== '/organizers' && h !== '#team' && h !== '#organizers'
     ) {
       if (window.location.hash && window.location.hash !== '#hero') {
@@ -7254,13 +6740,11 @@ export default function App() {
       <CustomCursor />
       <ScrollProgress />
 
-      {currentPage === 'flex-pass' ? (
-        <FlexPassPage onNavigateHome={() => navigateToHome('#hero')} />
-      ) : currentPage === 'team' ? (
+      {currentPage === 'team' ? (
         <TeamPage onNavigateHome={() => navigateToHome('#hero')} />
       ) : (
         <>
-          <Navbar onNavigateToFlexPass={navigateToFlexPass} onNavigateToTeam={navigateToTeam} />
+          <Navbar onNavigateToTeam={navigateToTeam} />
           <main id="main-content">
             <HeroSection />
             <EventEssentials />
@@ -7269,12 +6753,11 @@ export default function App() {
             <AgendaSection />
             <PastEventsSection />
             <SpeakersSection />
-            <TicketsSection onNavigateToFlexPass={navigateToFlexPass} />
             <SponsorsSection />
             <CommunityPartnersSection />
             <FAQSection />
           </main>
-          <Footer onNavigateToFlexPass={navigateToFlexPass} onNavigateToTeam={navigateToTeam} />
+          <Footer onNavigateToTeam={navigateToTeam} />
         </>
       )}
       <DeveloperEasterEgg />

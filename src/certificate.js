@@ -1,11 +1,14 @@
 import { PDFDocument } from 'pdf-lib';
 import '@fontsource/pinyon-script/latin-400.css';
+import participation from './participation.png';
 import template from './certificate.png';
 
 export async function saveCertificate({ name, organization }) {
   const image = new Image();
   image.src = template;
-  await Promise.all([image.decode(), document.fonts.load('160px "Pinyon Script"')]);
+  const paragraph = new Image();
+  paragraph.src = participation;
+  await Promise.all([image.decode(), paragraph.decode(), document.fonts.load('160px "Pinyon Script"')]);
   const canvas = document.createElement('canvas');
   canvas.width = 2000;
   canvas.height = 1414;
@@ -14,14 +17,26 @@ export async function saveCertificate({ name, organization }) {
 
   // Fade the watermark at the edges of the sample name field.
   const background = ctx.createLinearGradient(0, 575, 0, 818);
-  background.addColorStop(0, 'transparent');
+  background.addColorStop(0, 'rgba(255, 255, 255, 0)');
   background.addColorStop(0.24, 'white');
   background.addColorStop(0.89, 'white');
-  background.addColorStop(1, 'transparent');
+  background.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = background;
   ctx.fillRect(390, 575, 1220, 243);
   ctx.fillStyle = 'white';
   ctx.fillRect(810, 910, 400, 60);
+
+  // Replace the original paragraph with fixed Times New Roman artwork.
+  // Only clear blue ink so the pale gold laurel stays visible.
+  const region = ctx.getImageData(270, 1005, 1460, 170);
+  const pixels = region.data;
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i] < 245 && pixels[i + 2] > pixels[i]) {
+      pixels.fill(255, i, i + 3);
+    }
+  }
+  ctx.putImageData(region, 270, 1005);
+  ctx.drawImage(paragraph, 200, 1000);
 
   function centered(text, font, color, center, width, height) {
     ctx.font = font;
@@ -39,11 +54,14 @@ export async function saveCertificate({ name, organization }) {
   }
 
   centered(name, '178px "Pinyon Script", cursive', '#9e161b', 703, 1520, 195);
-  centered(organization, 'italic bold 40px Arial', '#0d3b66', 940, 1480, 50);
+  centered(organization.toUpperCase(), 'italic bold 40px Arial', '#0d3b66', 940, 1480, 50);
 
   const pdf = await PDFDocument.create();
   const page = pdf.addPage([842, 595.3]);
-  const artwork = await pdf.embedPng(canvas.toDataURL());
+  const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  canvas.width = 0;
+  if (!png) throw new Error('Certificate rendering failed');
+  const artwork = await pdf.embedPng(await png.arrayBuffer());
   page.drawImage(artwork, page.getSize());
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([await pdf.save()], { type: 'application/pdf' }));
