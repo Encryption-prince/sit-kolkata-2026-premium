@@ -1,4 +1,4 @@
-# SAP Inside Track Kolkata 2026
+# SAP Inside Track Kolkata 2k26
 
 This is a JavaScript React + Vite project. It preserves the supplied component structure, Tailwind styling, reveal effects, floating images, marquee, hover states, and responsive layouts.
 
