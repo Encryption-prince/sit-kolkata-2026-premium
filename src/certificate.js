@@ -24,19 +24,20 @@ export async function saveCertificate({ name, organization }) {
   ctx.fillStyle = background;
   ctx.fillRect(390, 575, 1220, 243);
   ctx.fillStyle = 'white';
-  ctx.fillRect(810, 910, 400, 60);
+  // Move the template's “From” label closer to the organization.
+  ctx.fillRect(810, 850, 400, 120);
+  ctx.drawImage(image, 940, 855, 120, 50, 940, 865, 120, 50);
 
   // Replace the original paragraph with fixed Times New Roman artwork.
-  // Only clear blue ink so the pale gold laurel stays visible.
-  const region = ctx.getImageData(270, 1005, 1460, 170);
-  const pixels = region.data;
-  for (let i = 0; i < pixels.length; i += 4) {
-    if (pixels[i] < 245 && pixels[i + 2] > pixels[i]) {
-      pixels.fill(255, i, i + 3);
-    }
-  }
-  ctx.putImageData(region, 270, 1005);
-  ctx.drawImage(paragraph, 200, 1000);
+  // Fade the laurel around the old lettering to avoid visible text outlines.
+  const paper = ctx.createLinearGradient(0, 964, 0, 1196);
+  paper.addColorStop(0, 'rgba(255, 255, 255, 0)');
+  paper.addColorStop(0.22, 'white');
+  paper.addColorStop(0.88, 'white');
+  paper.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = paper;
+  ctx.fillRect(270, 964, 1460, 232);
+  ctx.drawImage(paragraph, 200, 968);
 
   function centered(text, font, color, center, width, height) {
     ctx.font = font;
